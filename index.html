@@ -757,7 +757,7 @@
             <label for="cfgCopies">인쇄 매수</label>
             <select id="cfgCopies">
               <option value="1">1장</option>
-              <option value="2">2장</option>
+              <option value="2" selected>2장</option>
               <option value="4">4장</option>
               <option value="6">6장 (A4 가득)</option>
             </select>
@@ -806,7 +806,7 @@
         titlePt: 6.8,
         timePt: 5.2,
         timeFormat: '12',
-        copies: 1,
+        copies: 2,
         smartHeight: true,
         cropMarks: true
       },
@@ -854,7 +854,7 @@
           Number(c.titlePt) || 6.8,
           Number(c.timePt) || 5.2,
           c.timeFormat === '24' ? '24' : '12',
-          Number(c.copies) || 1,
+          Number(c.copies) || 2,
           c.smartHeight !== false ? 1 : 0,
           c.cropMarks !== false ? 1 : 0
         ],
@@ -912,7 +912,7 @@
             titlePt: Number(titlePt) || 6.8,
             timePt: Number(timePt) || 5.2,
             timeFormat: timeFormat === '24' ? '24' : '12',
-            copies: Number(copies) || 1,
+            copies: Number(copies) || 2,
             smartHeight: smartHeight !== 0,
             cropMarks: cropMarks !== 0
           },
@@ -1258,7 +1258,7 @@
       const sheet = document.getElementById('printSheet');
       sheet.innerHTML = '';
 
-      const copies = Number(state.config.copies) || 1;
+      const copies = Number(state.config.copies) || 2;
       for (let i = 0; i < copies; i++) {
         sheet.appendChild(buildCardElement(i === 0));
       }
