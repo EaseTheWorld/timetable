@@ -269,7 +269,7 @@
     .tt-day-header {
       height: 4mm;
       display: grid;
-      grid-template-columns: 4.6mm repeat(5, 1fr);
+      grid-template-columns: 3.4mm repeat(5, 1fr);
       border-bottom: 0.35pt solid #cbd5e1;
       background: #ffffff;
       flex-shrink: 0;
@@ -292,7 +292,7 @@
     .tt-body {
       flex: 1;
       display: grid;
-      grid-template-columns: 4.6mm 1fr;
+      grid-template-columns: 3.4mm 1fr;
       position: relative;
       overflow: hidden;
     }
@@ -305,9 +305,9 @@
 
     .tt-time-label {
       position: absolute;
-      right: 0.6mm;
+      right: 0.45mm;
       transform: translateY(-50%);
-      font-size: 5.1pt;
+      font-size: 4.8pt;
       font-weight: 700;
       color: #334155;
       font-variant-numeric: tabular-nums;
@@ -344,11 +344,11 @@
 
     .tt-event {
       position: absolute;
-      left: 0.35mm;
-      right: 0.35mm;
+      left: 0.2mm;
+      right: 0.2mm;
       border-radius: 0.8mm;
       border: 0.3pt solid rgba(15, 23, 42, 0.22);
-      padding: 0.3mm 0.3mm;
+      padding: 0.25mm 0.15mm;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -384,8 +384,7 @@
       font-size: var(--time-pt);
       font-weight: 600;
       line-height: 1.05;
-      letter-spacing: -0.04em;
-      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.05em;
       margin-top: 0.25mm;
       color: #0f172a;
       white-space: nowrap;
@@ -1245,19 +1244,20 @@
       el.style.fontSize = '';
       el.style.whiteSpace = 'nowrap';
 
+      const targetW = Math.max(8, maxW - 1);
       let sizePt = parseFloat(getComputedStyle(el).fontSize) * 72 / 96;
-      if (el.scrollWidth > maxW + 0.5) {
-        const ratio = maxW / el.scrollWidth;
+      if (el.scrollWidth > targetW) {
+        const ratio = targetW / el.scrollWidth;
         sizePt = Math.max(minPt, Math.floor(sizePt * ratio * 10) / 10);
         el.style.fontSize = `${sizePt}pt`;
 
-        while (el.scrollWidth > maxW + 0.5 && sizePt > minPt) {
+        while (el.scrollWidth > targetW && sizePt > minPt) {
           sizePt = Math.max(minPt, +(sizePt - 0.15).toFixed(2));
           el.style.fontSize = `${sizePt}pt`;
         }
       }
 
-      if (allowWrapFallback && el.scrollWidth > maxW + 0.5) {
+      if (allowWrapFallback && el.scrollWidth > targetW) {
         el.style.whiteSpace = 'normal';
       }
     }
