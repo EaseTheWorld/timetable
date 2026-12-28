@@ -776,19 +776,6 @@
         </label>
       </div>
 
-      <div class="panel-card">
-        <div class="panel-title">
-          <span>🔒 전용 URL (프라이버시 저장)</span>
-        </div>
-        <p class="privacy-note">
-          모든 시간표 데이터는 주소의 <strong>#d=...</strong> 영역에만 압축 저장되며 <strong>서버로 전송되지 않습니다</strong>. 이 URL을 북마크하거나 본인에게 보내 어디서든 열어보세요.
-        </p>
-        <div class="share-url-row">
-          <input type="text" id="shareUrlInput" readonly aria-label="전용 시간표 URL" />
-          <button type="button" class="btn" id="btnCopyUrlSide">복사</button>
-        </div>
-      </div>
-
       <div class="print-tip">
         <strong>인쇄 팁:</strong> 인쇄 창에서 <strong>배율 100%(실제 크기)</strong>와 <strong>배경 그래픽</strong> 옵션을 체크하면 정확히 <strong>가로 65mm × 세로 90mm</strong> 크기로 색상이 선명하게 출력됩니다.
       </div>
@@ -968,8 +955,6 @@
       if (window.location.hash !== hashOnly || window.location.search) {
         history.replaceState(null, '', window.location.pathname + hashOnly);
       }
-      const input = document.getElementById('shareUrlInput');
-      if (input) input.value = url;
       return url;
     }
 
@@ -1413,10 +1398,14 @@
       try {
         await navigator.clipboard.writeText(url);
       } catch {
-        const input = document.getElementById('shareUrlInput');
-        input.focus();
-        input.select();
+        const ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand('copy');
+        document.body.removeChild(ta);
       }
       const orig = triggerBtn.textContent;
       triggerBtn.textContent = '✓ URL 복사됨!';
@@ -1424,8 +1413,6 @@
     }
 
     document.getElementById('btnCopyUrl').addEventListener('click', (e) => copyShareUrl(e.currentTarget));
-    document.getElementById('btnCopyUrlSide').addEventListener('click', (e) => copyShareUrl(e.currentTarget));
-    document.getElementById('shareUrlInput').addEventListener('click', (e) => e.currentTarget.select());
 
     document.getElementById('btnPrint').addEventListener('click', () => {
       window.print();
@@ -1502,8 +1489,6 @@
       }
       syncConfigInputs();
       render();
-      const input = document.getElementById('shareUrlInput');
-      if (input) input.value = await buildShareUrl();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(fitBlockTexts);
       }
@@ -1518,8 +1503,6 @@
         selectedId = null;
         syncConfigInputs();
         selectEvent(null);
-        const input = document.getElementById('shareUrlInput');
-        if (input) input.value = window.location.href;
       }
     });
 
