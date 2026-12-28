@@ -142,16 +142,17 @@
     .workspace {
       flex: 1;
       display: grid;
-      grid-template-columns: 1fr 340px;
+      grid-template-columns: minmax(300px, auto) 340px;
+      justify-content: center;
       gap: 20px;
       padding: 20px;
-      max-width: 1280px;
+      max-width: 1200px;
       width: 100%;
       margin: 0 auto;
       align-items: start;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 760px) {
       .workspace {
         grid-template-columns: 1fr;
       }
@@ -161,12 +162,11 @@
     .preview-stage {
       background: #e2e8f0;
       border-radius: 14px;
-      padding: 28px 20px;
+      padding: 16px 18px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      min-height: 540px;
+      justify-content: flex-start;
       overflow: auto;
       position: relative;
     }
@@ -174,7 +174,7 @@
     .preview-hint {
       font-size: 12px;
       color: #475569;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       text-align: center;
     }
 
@@ -646,11 +646,10 @@
   <header class="toolbar">
     <div class="toolbar-left">
       <h1>시간표 인쇄 편집기</h1>
-      <span class="size-badge">실제 인쇄 크기: 가로 65mm × 세로 90mm</span>
     </div>
     <div class="toolbar-actions">
       <button type="button" class="btn btn-success" id="btnCopyUrl">🔗 URL 복사</button>
-      <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 인쇄하기</button>
+      <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 인쇄하기 (65mm × 90mm)</button>
     </div>
   </header>
 
@@ -658,7 +657,7 @@
     <!-- Left: Live Timetable Preview -->
     <section class="preview-stage">
       <p class="preview-hint">
-        시간표의 각 과목 블록을 <strong>클릭</strong>하면 오른쪽에서 과목명·시간·색상을 바로 수정할 수 있습니다.
+        과목 블록을 <strong>클릭</strong>해 오른쪽에서 수정하세요.
       </p>
       <div class="print-sheet" id="printSheet"></div>
     </section>
