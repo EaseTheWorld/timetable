@@ -126,28 +126,16 @@
       background: #fee2e2;
     }
 
-    .zoom-group {
-      display: inline-flex;
-      border: 1px solid var(--ui-border);
-      border-radius: 8px;
-      overflow: hidden;
-      background: #ffffff;
-    }
-
-    .zoom-group button {
-      border: none;
-      background: transparent;
-      padding: 6px 10px;
-      font-family: inherit;
+    .btn-sm {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--ui-muted);
-      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 6px;
     }
 
-    .zoom-group button.active {
-      background: #e2e8f0;
-      color: var(--ui-text);
+    .panel-title-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     /* ===== Main Workspace Layout ===== */
@@ -188,11 +176,6 @@
       color: #475569;
       margin-bottom: 18px;
       text-align: center;
-    }
-
-    .zoom-wrapper {
-      transform-origin: top center;
-      transition: transform 0.15s ease;
     }
 
     /* ===== Print Sheet & Crop Marks ===== */
@@ -666,13 +649,6 @@
       <span class="size-badge">실제 인쇄 크기: 가로 65mm × 세로 90mm</span>
     </div>
     <div class="toolbar-actions">
-      <div class="zoom-group" title="화면 미리보기 배율 (인쇄 크기는 항상 65×90mm 고정)">
-        <button type="button" data-zoom="1">100%</button>
-        <button type="button" data-zoom="1.75" class="active">175%</button>
-        <button type="button" data-zoom="2.3">230%</button>
-      </div>
-      <button type="button" class="btn" id="btnAdd">+ 일정 추가</button>
-      <button type="button" class="btn" id="btnClear">전체 비우기</button>
       <button type="button" class="btn btn-success" id="btnCopyUrl">🔗 URL 복사</button>
       <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 인쇄하기</button>
     </div>
@@ -684,9 +660,7 @@
       <p class="preview-hint">
         시간표의 각 과목 블록을 <strong>클릭</strong>하면 오른쪽에서 과목명·시간·색상을 바로 수정할 수 있습니다.
       </p>
-      <div class="zoom-wrapper" id="zoomWrapper">
-        <div class="print-sheet" id="printSheet"></div>
-      </div>
+      <div class="print-sheet" id="printSheet"></div>
     </section>
 
     <!-- Right: Editor & Settings -->
@@ -695,9 +669,13 @@
       <div class="panel-card">
         <div class="panel-title">
           <span id="editorHeading">일정 편집</span>
+          <div class="panel-title-actions">
+            <button type="button" class="btn btn-sm" id="btnAdd">+ 일정 추가</button>
+            <button type="button" class="btn btn-sm" id="btnClear">전체 비우기</button>
+          </div>
         </div>
         <div id="emptyEditor" class="empty-editor">
-          수정할 과목 블록을 클릭하거나<br />상단의 <strong>+ 일정 추가</strong> 버튼을 눌러주세요.
+          수정할 과목 블록을 클릭하거나<br />위의 <strong>+ 일정 추가</strong> 버튼을 눌러주세요.
         </div>
         <form id="eventForm" style="display: none;">
           <div class="form-group">
@@ -855,7 +833,6 @@
 
     let state = clone(DEFAULT_DATA);
     let selectedId = null;
-    let currentZoom = 1.75;
     let urlSyncTimer = null;
 
     function clone(obj) {
@@ -1303,17 +1280,6 @@
       }
 
       fitBlockTexts();
-      updateZoom();
-    }
-
-    function updateZoom() {
-      const wrapper = document.getElementById('zoomWrapper');
-      wrapper.style.transform = `scale(${currentZoom})`;
-      // Adjust bottom margin so scaled container doesn't clip
-      const copies = Number(state.config.copies) || 1;
-      const rows = copies <= 2 ? 1 : (copies <= 4 ? 2 : 3);
-      const baseHeightPx = rows * 370;
-      wrapper.style.marginBottom = `${Math.max(0, (currentZoom - 1) * baseHeightPx)}px`;
     }
 
     function selectEvent(id) {
@@ -1463,16 +1429,6 @@
 
     document.getElementById('btnPrint').addEventListener('click', () => {
       window.print();
-    });
-
-    // Zoom buttons
-    document.querySelectorAll('.zoom-group button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.zoom-group button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        currentZoom = Number(btn.dataset.zoom);
-        updateZoom();
-      });
     });
 
     // Config inputs
