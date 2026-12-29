@@ -780,7 +780,6 @@
           <select id="cfgBgStyle">
             <option value="none" selected>없음 (흑백 인쇄 추천 · 흰 배경 + 선명한 테두리)</option>
             <option value="light">옅게 (연한 파스텔 배경)</option>
-            <option value="full">진하게 (원래 색상)</option>
           </select>
         </div>
 
@@ -937,7 +936,7 @@
             copies: Number(copies) || 2,
             smartHeight: smartHeight !== 0,
             cropMarks: cropMarks !== 0,
-            bgStyle: (bgStyle === 'full' || bgStyle === 'light' || bgStyle === 'none') ? bgStyle : 'none'
+            bgStyle: (bgStyle === 'light' || bgStyle === 'none') ? bgStyle : 'none'
           },
           events: parsed.e.map((item, i) => ({
             id: 'e_' + (i + 1),
@@ -1192,16 +1191,14 @@
           block.className = 'tt-event' + (isPrimary && ev.id === selectedId ? ' selected' : '');
           block.style.top = `calc(${topPct}% + 0.15mm)`;
           block.style.height = `calc(${heightPct}% - 0.3mm)`;
-          if (bgStyle === 'none') {
-            block.style.backgroundColor = '#ffffff';
-            block.style.borderColor = '#1e293b';
-            block.style.borderWidth = '0.5pt';
-          } else if (bgStyle === 'light') {
+          if (bgStyle === 'light') {
             block.style.backgroundColor = mixWithWhite(ev.color, 0.25);
             block.style.borderColor = '#475569';
             block.style.borderWidth = '0.4pt';
           } else {
-            block.style.backgroundColor = ev.color;
+            block.style.backgroundColor = '#ffffff';
+            block.style.borderColor = '#1e293b';
+            block.style.borderWidth = '0.5pt';
           }
 
           const titleEl = document.createElement('div');
