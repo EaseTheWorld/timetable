@@ -385,6 +385,17 @@
       white-space: nowrap;
     }
 
+    .timetable-card.bg-none .tt-title-bar,
+    .timetable-card.bg-none .tt-time-axis {
+      background: #ffffff;
+    }
+
+    .timetable-card.bg-none .ev-title,
+    .timetable-card.bg-none .ev-time,
+    .timetable-card.bg-none .ev-note {
+      color: #000000;
+    }
+
     /* ===== Side Editor Panel ===== */
     .side-panel {
       display: flex;
@@ -764,6 +775,15 @@
           </div>
         </div>
 
+        <div class="form-group">
+          <label for="cfgBgStyle">배경 스타일</label>
+          <select id="cfgBgStyle">
+            <option value="none" selected>없음 (흑백 인쇄 추천 · 흰 배경 + 선명한 테두리)</option>
+            <option value="light">옅게 (연한 파스텔 배경)</option>
+            <option value="full">진하게 (원래 색상)</option>
+          </select>
+        </div>
+
         <label class="checkbox-row">
           <input type="checkbox" id="cfgSmartHeight" checked />
           가독성 우선 높이 (짧은 수업 확대·빈 시간 압축)
@@ -808,7 +828,8 @@
         timeFormat: '12',
         copies: 2,
         smartHeight: true,
-        cropMarks: true
+        cropMarks: true,
+        bgStyle: 'none'
       },
       events: [
         { id: 'e1', day: 0, title: '샘플 과목 1', note: '교실 예시', start: '09:00', end: '10:30', color: '#cde8fa' },
@@ -856,7 +877,8 @@
           c.timeFormat === '24' ? '24' : '12',
           Number(c.copies) || 2,
           c.smartHeight !== false ? 1 : 0,
-          c.cropMarks !== false ? 1 : 0
+          c.cropMarks !== false ? 1 : 0,
+          c.bgStyle || 'none'
         ],
         e: (st.events || []).map(ev => {
           const idx = COLOR_PRESETS.findIndex(hex => hex.toLowerCase() === (ev.color || '').toLowerCase());
@@ -904,7 +926,7 @@
         const parsed = JSON.parse(new TextDecoder().decode(jsonBytes));
         if (!parsed || !Array.isArray(parsed.c) || !Array.isArray(parsed.e)) return null;
 
-        const [title, showTitle, titlePt, timePt, timeFormat, copies, smartHeight, cropMarks] = parsed.c;
+        const [title, showTitle, titlePt, timePt, timeFormat, copies, smartHeight, cropMarks, bgStyle] = parsed.c;
         return {
           config: {
             title: String(title ?? ''),
@@ -914,7 +936,8 @@
             timeFormat: timeFormat === '24' ? '24' : '12',
             copies: Number(copies) || 2,
             smartHeight: smartHeight !== 0,
-            cropMarks: cropMarks !== 0
+            cropMarks: cropMarks !== 0,
+            bgStyle: (bgStyle === 'full' || bgStyle === 'light' || bgStyle === 'none') ? bgStyle : 'none'
           },
           events: parsed.e.map((item, i) => ({
             id: 'e_' + (i + 1),
@@ -1054,8 +1077,19 @@
       };
     }
 
+    function mixWithWhite(hex, ratio) {
+      const m = /^#?([0-9a-f]{6})$/i.exec((hex || '').trim());
+      if (!m) return '#ffffff';
+      const n = parseInt(m[1], 16);
+      const r = Math.round(((n >> 16) & 255) * ratio + 255 * (1 - ratio));
+      const g = Math.round(((n >> 8) & 255) * ratio + 255 * (1 - ratio));
+      const b = Math.round((n & 255) * ratio + 255 * (1 - ratio));
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
     function buildCardElement(isPrimary) {
       const { config, events } = state;
+      const bgStyle = config.bgStyle || 'none';
       const { minM, maxM } = getGridBounds();
       const toPct = createTimeMapper(minM, maxM, events, config.smartHeight !== false);
 
@@ -1069,7 +1103,7 @@
       });
 
       const card = document.createElement('div');
-      card.className = 'timetable-card';
+      card.className = 'timetable-card' + (bgStyle === 'none' ? ' bg-none' : '');
 
       // Title Bar
       const titleBar = document.createElement('div');
@@ -1158,7 +1192,17 @@
           block.className = 'tt-event' + (isPrimary && ev.id === selectedId ? ' selected' : '');
           block.style.top = `calc(${topPct}% + 0.15mm)`;
           block.style.height = `calc(${heightPct}% - 0.3mm)`;
-          block.style.backgroundColor = ev.color;
+          if (bgStyle === 'none') {
+            block.style.backgroundColor = '#ffffff';
+            block.style.borderColor = '#1e293b';
+            block.style.borderWidth = '0.5pt';
+          } else if (bgStyle === 'light') {
+            block.style.backgroundColor = mixWithWhite(ev.color, 0.25);
+            block.style.borderColor = '#475569';
+            block.style.borderWidth = '0.4pt';
+          } else {
+            block.style.backgroundColor = ev.color;
+          }
 
           const titleEl = document.createElement('div');
           titleEl.className = 'ev-title';
@@ -1335,6 +1379,7 @@
       document.getElementById('valTimePt').textContent = `${Number(c.timePt).toFixed(1)}pt`;
       document.getElementById('cfgTimeFormat').value = c.timeFormat;
       document.getElementById('cfgCopies').value = String(c.copies);
+      document.getElementById('cfgBgStyle').value = c.bgStyle || 'none';
       document.getElementById('cfgSmartHeight').checked = c.smartHeight !== false;
       document.getElementById('cfgCropMarks').checked = c.cropMarks;
     }
@@ -1452,6 +1497,12 @@
 
     document.getElementById('cfgCopies').addEventListener('change', e => {
       state.config.copies = Number(e.target.value);
+      saveState();
+      render();
+    });
+
+    document.getElementById('cfgBgStyle').addEventListener('change', e => {
+      state.config.bgStyle = e.target.value;
       saveState();
       render();
     });
