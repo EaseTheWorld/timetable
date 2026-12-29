@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="no-referrer" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>시간표 인쇄 편집기 (65×90mm)</title>
+  <title>시간표 인쇄 편집기 (68×90mm)</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <style>
     :root {
-      --card-w: 65mm;
+      --card-w: 68mm;
       --card-h: 90mm;
       --title-pt: 6.8pt;
       --time-pt: 5.2pt;
@@ -199,7 +199,7 @@
       padding: 0;
     }
 
-    /* Corner crop marks for cutting to exact 65x90mm */
+    /* Corner crop marks for cutting to exact 68x90mm */
     .crop-mark {
       position: absolute;
       width: 3mm;
@@ -216,7 +216,7 @@
     .crop-bl { bottom: 1mm; left: 1mm; border-right: 0.25pt solid #94a3b8; border-top: 0.25pt solid #94a3b8; }
     .crop-br { bottom: 1mm; right: 1mm; border-left: 0.25pt solid #94a3b8; border-top: 0.25pt solid #94a3b8; }
 
-    /* ===== Actual 65mm x 90mm Timetable Card ===== */
+    /* ===== Actual 68mm x 90mm Timetable Card ===== */
     .timetable-card {
       width: var(--card-w);
       height: var(--card-h);
@@ -598,7 +598,7 @@
       border-color: #047857;
     }
 
-    /* ===== Print Styles (Exact 65mm x 90mm) ===== */
+    /* ===== Print Styles (Exact 68mm x 90mm) ===== */
     @page {
       margin: 10mm;
     }
@@ -660,7 +660,7 @@
     </div>
     <div class="toolbar-actions">
       <button type="button" class="btn btn-success" id="btnCopyUrl">🔗 URL 복사</button>
-      <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 인쇄하기 (65mm × 90mm)</button>
+      <button type="button" class="btn btn-primary" id="btnPrint">🖨️ 인쇄하기 (68mm × 90mm)</button>
     </div>
   </header>
 
@@ -790,12 +790,12 @@
 
         <label class="checkbox-row">
           <input type="checkbox" id="cfgCropMarks" checked />
-          재단선 표시 (65×90mm 칼선 가이드)
+          재단선 표시 (68×90mm 칼선 가이드)
         </label>
       </div>
 
       <div class="print-tip">
-        <strong>인쇄 팁:</strong> 인쇄 창에서 <strong>배율 100%(실제 크기)</strong>와 <strong>배경 그래픽</strong> 옵션을 체크하면 정확히 <strong>가로 65mm × 세로 90mm</strong> 크기로 색상이 선명하게 출력됩니다.
+        <strong>인쇄 팁:</strong> 인쇄 창에서 <strong>배율 100%(실제 크기)</strong>와 <strong>배경 그래픽</strong> 옵션을 체크하면 정확히 <strong>가로 68mm × 세로 90mm</strong> 크기로 색상이 선명하게 출력됩니다.
       </div>
     </aside>
   </main>
